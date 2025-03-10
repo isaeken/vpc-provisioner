@@ -1,0 +1,21 @@
+#cloud-config
+autoinstall:
+  version: 1
+  identity:
+    hostname: ubuntu-hostname
+    username: ubuntu
+    password: ubuntu
+  storage:
+    layout:
+      name: kvm
+  user-data:
+    disable_root: false
+    ssh_pwauth: true
+    chpasswd:
+      expire: false
+      list:
+        - ubuntu:ubuntu
+    runcmd:
+      - echo "hello world" > /home/ubuntu/hello.txt
+  packages:
+    - openssh-server
